@@ -253,16 +253,19 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const observer = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) {
         observer.disconnect();
-        const start = performance.now();
-        const dur   = REDUCED ? 0 : 1400;
-        function frame(now) {
-          const p = Math.min((now - start) / dur, 1);
-          draw(easeOutCubic(p));
-          if (p < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
+        /* rAF ensures layout is settled before we read offsetWidth/Height */
+        requestAnimationFrame(() => {
+          const start = performance.now();
+          const dur   = REDUCED ? 0 : 1500;
+          function frame(now) {
+            const p = Math.min((now - start) / dur, 1);
+            draw(easeOutCubic(p));
+            if (p < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        });
       }
-    }, { threshold: 0.3 });
+    }, { threshold: 0.1 });
     observer.observe(el);
   }
 
@@ -278,13 +281,15 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function dpr() { return window.devicePixelRatio || 1; }
 
   function setupCanvas(canvas) {
-    const rect = canvas.getBoundingClientRect();
-    const d    = dpr();
-    canvas.width  = rect.width  * d;
-    canvas.height = rect.height * d;
+    const d = dpr();
+    /* Use offsetWidth/Height — reliable even for position:absolute canvases */
+    const w = canvas.offsetWidth  || canvas.parentElement.offsetWidth  || 400;
+    const h = canvas.offsetHeight || canvas.parentElement.offsetHeight || 240;
+    canvas.width  = w * d;
+    canvas.height = h * d;
     const ctx = canvas.getContext('2d');
     ctx.scale(d, d);
-    return { ctx, w: rect.width, h: rect.height };
+    return { ctx, w, h };
   }
 
   /* ════════════════════════════════════════════
@@ -305,7 +310,7 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const { ctx, w, h } = setupCanvas(barCanvas);
       ctx.clearRect(0, 0, w, h);
 
-      const padL = 58, padR = 20, padT = 12, padB = 38;
+      const padL = 62, padR = 18, padT = 22, padB = 48;
       const chartW = w - padL - padR;
       const chartH = h - padT - padB;
       const barCount = bins.length;
@@ -496,7 +501,7 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const { ctx, w, h } = setupCanvas(costCanvas);
       ctx.clearRect(0, 0, w, h);
 
-      const padL = 52, padR = 24, padT = 16, padB = 40;
+      const padL = 56, padR = 20, padT = 24, padB = 50;
       const chartW = w - padL - padR;
       const chartH = h - padT - padB;
       const n    = speeds.length;

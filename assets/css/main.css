@@ -753,51 +753,53 @@ body {
 
 /* Canvas wrappers */
 .chart-wrap {
-  padding: 1.25rem 1.5rem 0.5rem;
-  height: 220px;
+  height: 230px;
   position: relative;
-  display: block;
+  overflow: hidden;
 }
 .chart-wrap canvas {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
   position: absolute;
   top: 0; left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .chart-wrap--donut {
   display: flex; align-items: center; justify-content: center;
-  height: 240px;
+  height: 250px;
   position: relative;
+  overflow: hidden;
 }
 .chart-wrap--donut canvas {
   display: block;
-  width: 220px !important; height: 220px !important;
   flex-shrink: 0;
-  position: relative; /* override the absolute from .chart-wrap canvas */
+  position: static;   /* NOT absolute — stays in flex flow */
+  width: 230px !important;
+  height: 230px !important;
 }
 
 .chart-wrap--tall {
-  height: 280px;
+  height: 300px;
   position: relative;
-  display: block;
+  overflow: hidden;
 }
 .chart-wrap--tall canvas {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
   position: absolute;
   top: 0; left: 0;
+  width: 100%;
+  height: 100%;
 }
 
-/* Donut center overlay */
+/* Donut center overlay — sits on top of the canvas in flex */
 .donut-center {
   position: absolute;
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   text-align: center;
   pointer-events: none;
+  z-index: 2;
 }
 .donut-val {
   font-size: 1.6rem; font-weight: 200;
@@ -977,9 +979,10 @@ body {
   .btn { width: 100%; max-width: 280px; text-align: center; }
   .speedometer-wrap { width: 200px; height: 130px; }
   .results-kpi-row { grid-template-columns: repeat(2, 1fr); }
-  .chart-wrap, .chart-wrap--tall { height: 200px; }
-  .chart-wrap--donut { height: 200px; }
-  .chart-wrap--donut canvas { width: 180px !important; height: 180px !important; }
+  .chart-wrap { height: 210px; }
+  .chart-wrap--tall { height: 260px; }
+  .chart-wrap--donut { height: 210px; }
+  .chart-wrap--donut canvas { width: 190px !important; height: 190px !important; }
 }
 
 /* --- Reduced Motion --- */
