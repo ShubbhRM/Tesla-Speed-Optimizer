@@ -1,0 +1,53 @@
+<section class="section" id="pipeline" aria-label="Pipeline section">
+  <div class="container">
+    <h2 class="section-title">pipeline --steps</h2>
+    <p class="section-desc">
+      <span class="acc-arrow">></span>
+      4-stage PySpark data engineering pipeline — ETL → Analytics → Visualization → BI
+    </p>
+
+    <!-- Architecture diagram -->
+    <div class="arch-diagram">
+      <div class="arch-box arch-input">
+        <div class="arch-label">INPUT</div>
+        <div class="arch-detail">20 CSV files · 441K rows<br>143 CAN-bus signals · 10 Hz</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box arch-etl">
+        <div class="arch-label">ETL</div>
+        <div class="arch-detail">Parse · Clean · Filter<br>Segment · Feature-engineer</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box arch-storage">
+        <div class="arch-label">STORAGE</div>
+        <div class="arch-detail">Parquet (Snappy, 8 shards)<br>+ CSV aggregates</div>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box arch-output">
+        <div class="arch-label">OUTPUT</div>
+        <div class="arch-detail">Charts · Power BI<br>Optimal speed: 70 km/h</div>
+      </div>
+    </div>
+
+    <!-- Step cards -->
+    <div class="pipeline-steps">
+      {% for step in site.data.pipeline %}
+      <div class="step-card">
+        <div class="step-num">{{ step.icon }} STEP {{ step.step }}</div>
+        <div class="step-file">{{ step.file }}</div>
+        <div class="step-title">{{ step.title }}</div>
+        <p class="step-desc">{{ step.description }}</p>
+        <div class="step-tech">
+          {% assign techs = step.tech | split: " · " %}
+          {% for t in techs %}
+          <span class="tech-pill">{{ t }}</span>
+          {% endfor %}
+        </div>
+        <div class="step-output">
+          <span class="acc-arrow">→</span> {{ step.output }}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

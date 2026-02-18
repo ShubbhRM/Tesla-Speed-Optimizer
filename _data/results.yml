@@ -1,0 +1,64 @@
+speed_efficiency:
+  - bin: "0–20 km/h"
+    samples: 14
+    avg_wh: 214.3
+    pct: 62
+  - bin: "20–40 km/h"
+    samples: 70
+    avg_wh: 375.7
+    pct: 100
+  - bin: "40–60 km/h"
+    samples: 163
+    avg_wh: 358.3
+    pct: 97
+  - bin: "60–80 km/h"
+    samples: 190
+    avg_wh: 243.5
+    pct: 65
+    optimal: true
+  - bin: "80–100 km/h"
+    samples: 85
+    avg_wh: 320.4
+    pct: 86
+
+driving_modes:
+  - mode: "Autopilot"
+    wh_per_km: 276.6
+    jerk: 1.18
+    speed: 62.8
+    samples: 379
+    best: true
+  - mode: "ACC Only"
+    wh_per_km: 389.0
+    jerk: 1.26
+    speed: 54.3
+    samples: 138
+    best: false
+  - mode: "Manual"
+    wh_per_km: 540.0
+    jerk: 1.11
+    speed: 19.5
+    samples: 5
+    best: false
+
+optimal_speed:
+  value: 70
+  unit: "km/h"
+  wh_per_km: 202.2
+  combined_cost: 0.173
+  energy_cost: 0.202
+  time_cost: 0.143
+
+key_stats:
+  - label: "Total Rows"
+    value: "441,771"
+  - label: "Test Drives"
+    value: "20"
+  - label: "CAN-Bus Signals"
+    value: "143"
+  - label: "Sampling Rate"
+    value: "10 Hz"
+  - label: "Valid Wh/km Samples"
+    value: "522"
+  - label: "Pipeline Steps"
+    value: "4"

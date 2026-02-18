@@ -1,0 +1,27 @@
+title: "Tesla-Speed-Optimizer"
+description: "Optimal EV driving speed analysis using PySpark ETL on 441K rows of real Tesla Model 3 telemetry — Argonne SMART2.0 dataset"
+baseurl: "/Tesla-Speed-Optimizer"
+url: "https://ShubbhRM.github.io"
+github_username: ShubbhRM
+repository: ShubbhRM/Tesla-Speed-Optimizer
+
+theme: null
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+highlighter: rouge
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .gitignore
+  - "*.py"
+  - data/
+  - output/parquet/

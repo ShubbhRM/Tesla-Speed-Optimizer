@@ -1,0 +1,4 @@
+driving_mode,sample_count,avg_wh_per_km,avg_abs_jerk,avg_speed_kph,wh_variability,speed_variability
+ACC_Only,138,389.01,1.256,54.28,337.72,17.62
+Autopilot,379,276.56,1.1844,62.75,220.66,18.4
+Manual,5,540.0,1.1111,19.54,304.96,11.35

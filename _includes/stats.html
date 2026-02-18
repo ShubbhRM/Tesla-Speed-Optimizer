@@ -1,0 +1,12 @@
+<section class="section stats-section" id="stats" aria-label="Key statistics">
+  <div class="container">
+    <div class="stats-row">
+      {% for stat in site.data.results.key_stats %}
+      <div class="stat-card" data-count="{{ stat.value }}">
+        <div class="stat-val">{{ stat.value }}</div>
+        <div class="stat-lbl">{{ stat.label }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
