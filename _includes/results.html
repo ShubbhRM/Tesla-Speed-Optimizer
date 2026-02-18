@@ -1,126 +1,126 @@
 <section class="section" id="results" aria-label="Results section">
   <div class="container">
-    <h2 class="section-title">results --analysis</h2>
+    <h2 class="section-title">Results &amp; Analysis</h2>
     <p class="section-desc">
-      <span class="acc-arrow">></span>
       Key findings from 522 validated Wh/km samples across 11 test drives
     </p>
 
-    <div class="results-grid">
+    <!-- ── ROW 1: two live canvas charts ── -->
+    <div class="charts-row">
 
-      <!-- Speed efficiency chart -->
-      <div class="result-block">
-        <div class="result-block-title">
-          <span class="acc-arrow">#</span> energy by speed bin
+      <!-- Chart 1: Energy by speed bin (animated bar chart) -->
+      <div class="chart-panel">
+        <div class="chart-panel-header">
+          <span class="chart-panel-title">Energy Efficiency by Speed</span>
+          <span class="chart-panel-sub">Wh/km · lower is better</span>
         </div>
-        <div class="bar-chart" role="list" aria-label="Energy efficiency by speed bin">
-          {% for row in site.data.results.speed_efficiency %}
-          <div class="bar-row" role="listitem">
-            <div class="bar-label {% if row.optimal %}bar-label--optimal{% endif %}">
-              {{ row.bin }}
-              {% if row.optimal %}<span class="optimal-tag">★ OPTIMAL</span>{% endif %}
-            </div>
-            <div class="bar-wrap">
-              <div class="bar-fill {% if row.optimal %}bar-fill--optimal{% endif %}"
-                   style="--target-width: {{ row.pct }}%"
-                   aria-label="{{ row.avg_wh }} Wh/km">
-              </div>
-            </div>
-            <div class="bar-val {% if row.optimal %}bar-val--optimal{% endif %}">
-              {{ row.avg_wh }} Wh/km
-            </div>
-          </div>
-          {% endfor %}
+        <div class="chart-wrap">
+          <canvas id="chart-speed" aria-label="Energy efficiency by speed bin bar chart"></canvas>
         </div>
-        <p class="chart-note acc-arrow"> Lower is better. 60–80 km/h sweet spot: 243.5 Wh/km</p>
-      </div>
-
-      <!-- Driving mode comparison -->
-      <div class="result-block">
-        <div class="result-block-title">
-          <span class="acc-arrow">#</span> driving mode comparison
-        </div>
-        <div class="mode-cards">
-          {% for mode in site.data.results.driving_modes %}
-          <div class="mode-card {% if mode.best %}mode-card--best{% endif %}">
-            <div class="mode-name">
-              {{ mode.mode }}
-              {% if mode.best %}<span class="best-tag">BEST</span>{% endif %}
-            </div>
-            <div class="mode-wh">{{ mode.wh_per_km }} <span class="mode-unit">Wh/km</span></div>
-            <div class="mode-meta">
-              avg speed: {{ mode.speed }} km/h &nbsp;·&nbsp; n={{ mode.samples }}
-            </div>
-            <div class="mode-bar-wrap">
-              <div class="mode-bar {% if mode.best %}mode-bar--best{% endif %}"
-                   style="--target-width: {{ mode.wh_per_km | divided_by: 5.4 | round }}%">
-              </div>
-            </div>
-          </div>
-          {% endfor %}
+        <div class="chart-legend-row">
+          <span class="legend-dot legend-dot--red"></span><span class="legend-text">Other bins</span>
+          <span class="legend-dot legend-dot--bright"></span><span class="legend-text">Optimal zone (60–80 km/h)</span>
         </div>
       </div>
 
-      <!-- Optimal speed callout -->
-      <div class="result-block result-block--full">
-        <div class="result-block-title">
-          <span class="acc-arrow">#</span> optimal speed — combined cost function
+      <!-- Chart 2: Driving mode donut -->
+      <div class="chart-panel">
+        <div class="chart-panel-header">
+          <span class="chart-panel-title">Driving Mode Efficiency</span>
+          <span class="chart-panel-sub">Avg Wh/km by mode</span>
         </div>
-        <div class="formula-box">
-          <code>C = 0.5 × (Wh/km / max_Wh) + 0.5 × (60/speed / max_time_cost)</code>
+        <div class="chart-wrap chart-wrap--donut">
+          <canvas id="chart-modes" aria-label="Driving mode efficiency donut chart"></canvas>
+          <div class="donut-center">
+            <div class="donut-val">276.6</div>
+            <div class="donut-lbl">Autopilot<br>Wh/km</div>
+          </div>
         </div>
-        <div class="optimal-result-table">
-          <table class="result-table">
-            <thead>
-              <tr>
-                <th>Speed</th>
-                <th>Wh/km</th>
-                <th>Energy Cost</th>
-                <th>Time Cost</th>
-                <th>Combined</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="optimal-row">
-                <td><strong>70 km/h</strong></td>
-                <td>202.2</td>
-                <td>0.202</td>
-                <td>0.143</td>
-                <td><strong class="acc-green">0.173 ✓</strong></td>
-              </tr>
-              <tr>
-                <td>80 km/h</td>
-                <td>295.5</td>
-                <td>0.296</td>
-                <td>0.125</td>
-                <td>0.210</td>
-              </tr>
-              <tr>
-                <td>60 km/h</td>
-                <td>369.1</td>
-                <td>0.369</td>
-                <td>0.167</td>
-                <td>0.268</td>
-              </tr>
-              <tr>
-                <td>50 km/h</td>
-                <td>360.8</td>
-                <td>0.361</td>
-                <td>0.200</td>
-                <td>0.280</td>
-              </tr>
-              <tr>
-                <td>40 km/h</td>
-                <td>356.0</td>
-                <td>0.356</td>
-                <td>0.250</td>
-                <td>0.303</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="chart-legend-row">
+          <span class="legend-dot" style="background:#E31937"></span><span class="legend-text">Autopilot</span>
+          <span class="legend-dot" style="background:#4a9eff"></span><span class="legend-text">ACC Only</span>
+          <span class="legend-dot" style="background:#5a5a62"></span><span class="legend-text">Manual</span>
         </div>
       </div>
 
     </div>
+
+    <!-- ── ROW 2: cost curve (full width) ── -->
+    <div class="chart-panel chart-panel--full">
+      <div class="chart-panel-header">
+        <span class="chart-panel-title">Combined Cost Function</span>
+        <span class="chart-panel-sub">
+          C = 0.5 × (Energy Cost) + 0.5 × (Time Cost) &nbsp;·&nbsp;
+          <span class="red-text">minimum at 70 km/h</span>
+        </span>
+      </div>
+      <div class="chart-wrap chart-wrap--tall">
+        <canvas id="chart-cost" aria-label="Combined cost curve line chart showing optimal speed"></canvas>
+      </div>
+      <div class="chart-legend-row">
+        <span class="legend-line legend-line--red"></span><span class="legend-text">Energy Cost</span>
+        <span class="legend-line legend-line--blue"></span><span class="legend-text">Time Cost</span>
+        <span class="legend-line legend-line--white"></span><span class="legend-text">Combined Cost</span>
+        <span class="legend-dot legend-dot--bright"></span><span class="legend-text">Optimal (70 km/h)</span>
+      </div>
+    </div>
+
+    <!-- ── ROW 3: KPI cards + table ── -->
+    <div class="results-kpi-row">
+      <div class="kpi-card kpi-card--red">
+        <div class="kpi-icon">⚡</div>
+        <div class="kpi-val">70</div>
+        <div class="kpi-unit">km/h</div>
+        <div class="kpi-lbl">Optimal Speed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🔋</div>
+        <div class="kpi-val">202.2</div>
+        <div class="kpi-unit">Wh/km</div>
+        <div class="kpi-lbl">At Optimal Speed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🤖</div>
+        <div class="kpi-val">29%</div>
+        <div class="kpi-unit">better</div>
+        <div class="kpi-lbl">Autopilot vs ACC</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📉</div>
+        <div class="kpi-val">0.173</div>
+        <div class="kpi-unit">score</div>
+        <div class="kpi-lbl">Min Combined Cost</div>
+      </div>
+    </div>
+
+    <!-- Optimal speed table -->
+    <div class="result-block result-block--full" style="margin-top:2rem">
+      <div class="result-block-title">Optimal Speed — Full Breakdown</div>
+      <div class="optimal-result-table">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>Speed</th>
+              <th>Wh/km</th>
+              <th>Energy Cost</th>
+              <th>Time Cost</th>
+              <th>Combined</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="optimal-row">
+              <td><strong>70 km/h</strong></td>
+              <td>202.2</td><td>0.202</td><td>0.143</td>
+              <td><strong style="color:var(--tesla-red)">0.173 ✓</strong></td>
+            </tr>
+            <tr><td>80 km/h</td><td>295.5</td><td>0.296</td><td>0.125</td><td>0.210</td></tr>
+            <tr><td>60 km/h</td><td>369.1</td><td>0.369</td><td>0.167</td><td>0.268</td></tr>
+            <tr><td>50 km/h</td><td>360.8</td><td>0.361</td><td>0.200</td><td>0.280</td></tr>
+            <tr><td>40 km/h</td><td>356.0</td><td>0.356</td><td>0.250</td><td>0.303</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 </section>
