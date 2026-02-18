@@ -2,42 +2,120 @@
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <div class="hero-content">
-    <div class="hero-eyebrow">
-      <span class="acc-arrow">#</span> ShubbhRM / Tesla-Speed-Optimizer
-    </div>
+
+    <div class="hero-eyebrow">Tesla Model 3 &nbsp;·&nbsp; Argonne SMART 2.0 &nbsp;·&nbsp; PySpark Analytics</div>
 
     <h1 class="hero-title">
       <span id="typewriter-title"></span><span class="cursor" aria-hidden="true"></span>
     </h1>
 
-    <p class="hero-subtitle">
-      <span id="typewriter-sub"></span>
-    </p>
+    <p class="hero-subtitle" id="typewriter-sub"></p>
 
-    <!-- Live result callout -->
-    <div class="optimal-callout">
-      <div class="callout-label">
-        <span class="acc-arrow">></span> optimal_speed --result
-      </div>
-      <div class="callout-value">
-        <span class="speed-num" id="speed-counter">0</span>
-        <span class="speed-unit">km/h</span>
-      </div>
-      <div class="callout-meta">
-        combined cost: <span class="acc-green">0.173</span> &nbsp;|&nbsp;
-        Wh/km: <span class="acc-green">202.2</span> &nbsp;|&nbsp;
-        energy + time balanced
+    <!-- SVG Speedometer Arc -->
+    <div class="speedometer-wrap" role="img" aria-label="Optimal speed gauge showing 70 km/h">
+      <svg class="speedometer-svg" viewBox="0 0 200 130" aria-hidden="true">
+        <!-- Outer glow ring -->
+        <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(227,25,55,0.04)" stroke-width="20"/>
+
+        <!-- Track arc: 210° sweep starting at 195° (bottom-left to bottom-right) -->
+        <path class="speed-track"
+          d="M 20.6 147.6 A 80 80 0 1 1 179.4 147.6"
+          stroke-linecap="round"/>
+
+        <!-- Tick marks at every 10 km/h (0–120+) -->
+        <g class="speed-ticks">
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-105 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-90 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-75 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-60 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-45 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-30 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(-15 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(0 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(15 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(30 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(45 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(60 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(75 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(90 100 100)"/>
+          <line x1="100" y1="22" x2="100" y2="30" transform="rotate(105 100 100)"/>
+        </g>
+
+        <!-- Major ticks -->
+        <g class="speed-ticks-major">
+          <line x1="100" y1="20" x2="100" y2="32" transform="rotate(-105 100 100)"/>
+          <line x1="100" y1="20" x2="100" y2="32" transform="rotate(-52.5 100 100)"/>
+          <line x1="100" y1="20" x2="100" y2="32" transform="rotate(0 100 100)"/>
+          <line x1="100" y1="20" x2="100" y2="32" transform="rotate(52.5 100 100)"/>
+          <line x1="100" y1="20" x2="100" y2="32" transform="rotate(105 100 100)"/>
+        </g>
+
+        <!-- Speed labels -->
+        <text class="arc-label" x="17" y="108">0</text>
+        <text class="arc-label" x="36" y="46">40</text>
+        <text class="arc-label" x="91" y="20">80</text>
+        <text class="arc-label" x="152" y="46">120</text>
+
+        <!-- Animated red arc — filled to ~58% for 70 km/h -->
+        <path class="speed-arc" id="speed-arc"
+          d="M 20.6 147.6 A 80 80 0 1 1 179.4 147.6"
+          stroke-linecap="round"/>
+
+        <!-- Optimal zone marker -->
+        <circle cx="100" cy="20" r="4" fill="rgba(227,25,55,0.8)"
+          transform="rotate(11 100 100)"
+          filter="url(#redGlow)"/>
+
+        <defs>
+          <filter id="redGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+
+      <!-- Center readout -->
+      <div class="speed-center">
+        <div class="speed-big" id="speed-counter">0</div>
+        <div class="speed-unit-label">km/h</div>
+        <div class="speed-sublabel">optimal</div>
       </div>
     </div>
 
+    <!-- HUD data strip -->
+    <div class="hud-row">
+      <div class="hud-cell">
+        <div class="hud-val">0.173 <span class="hud-unit"></span></div>
+        <div class="hud-lbl">Combined Cost</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-val">202.2 <span class="hud-unit">Wh/km</span></div>
+        <div class="hud-lbl">Energy @ 70 km/h</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-val">243.5 <span class="hud-unit">Wh/km</span></div>
+        <div class="hud-lbl">Best Bin Avg</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-val">441K <span class="hud-unit">rows</span></div>
+        <div class="hud-lbl">Telemetry Points</div>
+      </div>
+      <div class="hud-cell">
+        <div class="hud-val">29<span class="hud-unit">%</span></div>
+        <div class="hud-lbl">Autopilot Advantage</div>
+      </div>
+    </div>
+
+    <!-- CTAs -->
     <div class="hero-cta">
       <a href="https://github.com/ShubbhRM/Tesla-Speed-Optimizer"
          class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-        [ view on github ]
+        View on GitHub
       </a>
-      <a href="#results" class="btn btn-ghost">[ see results ]</a>
-      <a href="#pipeline" class="btn btn-ghost">[ explore pipeline ]</a>
+      <a href="#results" class="btn btn-ghost">See Results</a>
+      <a href="#pipeline" class="btn btn-ghost">Explore Pipeline</a>
     </div>
+
   </div>
 
   <div class="scroll-indicator" aria-hidden="true">
